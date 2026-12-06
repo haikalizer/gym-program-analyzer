@@ -1,8 +1,11 @@
 <?php
 
+use App\Http\Controllers\AIRecommendationHistoryController;
+use App\Http\Controllers\AIRecommendationController;
 use App\Http\Controllers\MuscleBalanceController;
 use App\Http\Controllers\ExerciseController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\PaymentController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\WorkoutProgramController;
 
@@ -76,6 +79,38 @@ Route::middleware(['auth'])->group(function () {
         MuscleBalanceController::class,
         'show',
     ])->name('muscle-balance.show');
+
+    Route::post(
+        '/workout-programs/{workoutProgram}/ai-recommendation',
+        [AIRecommendationController::class, 'store']
+    )->name('workout-programs.ai-recommendation');
+
+    // AI Recommendation History
+    Route::get('/ai-history', [
+        AIRecommendationHistoryController::class,
+        'index',
+    ])->name('ai-history.index');
+    
+    // Premium dan Payment Sandbox
+    Route::get('/premium', [
+        PaymentController::class,
+        'index',
+    ])->name('premium.index');
+
+    Route::post('/premium/checkout', [
+        PaymentController::class,
+        'checkout',
+    ])->name('premium.checkout');
+
+    Route::get('/payments/{payment}', [
+        PaymentController::class,
+        'show',
+    ])->name('payments.show');
+
+    Route::post('/payments/{payment}/simulate', [
+        PaymentController::class,
+        'simulate',
+    ])->name('payments.simulate');
 
     
 });

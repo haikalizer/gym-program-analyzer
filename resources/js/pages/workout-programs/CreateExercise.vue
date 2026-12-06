@@ -1,5 +1,7 @@
+
 <script setup lang="ts">
 import { Head, Link, useForm } from '@inertiajs/vue3';
+import { ref } from 'vue';
 
 interface WorkoutProgram {
     id: number;
@@ -10,7 +12,42 @@ const props = defineProps<{
     program: WorkoutProgram;
 }>();
 
+const days = [
+    'Monday',
+    'Tuesday',
+    'Wednesday',
+    'Thursday',
+    'Friday',
+    'Saturday',
+    'Sunday',
+];
+
+const sessionOptions = [
+    'Chest Day',
+    'Back Day',
+    'Shoulder Day',
+    'Arm Day',
+    'Leg Day',
+    'Push Day',
+    'Pull Day',
+    'Upper Body',
+    'Lower Body',
+    'Full Body',
+];
+
+const selectedSession = ref('Chest Day');
+const customSession = ref('');
+
+const selectedMuscleGroup = ref('Chest');
+const customMuscleGroup = ref('');
+
+const requestedDay = new URLSearchParams(window.location.search).get('day');
+
 const form = useForm({
+    workout_day: days.includes(requestedDay ?? '')
+        ? requestedDay!
+        : 'Monday',
+    session_name: 'Chest Day',
     name: '',
     muscle_group: 'Chest',
     sets: 3,
@@ -33,6 +70,20 @@ const muscleGroups = [
 ];
 
 function submit() {
+    form.session_name =
+        selectedSession.value === 'Custom'
+            ? customSession.value.trim()
+            : selectedSession.value;
+
+    form.muscle_group =
+        selectedMuscleGroup.value === 'Custom'
+            ? customMuscleGroup.value.trim()
+            : selectedMuscleGroup.value;
+
+    if (!form.session_name || !form.muscle_group) {
+        return;
+    }
+
     form.post(`/workout-programs/${props.program.id}/exercises`);
 }
 </script>
@@ -49,9 +100,7 @@ function submit() {
                 ← Kembali ke Program
             </Link>
 
-            <p
-                class="mt-5 text-xs font-bold tracking-[0.2em] text-lime-400 uppercase"
-            >
+            <p class="mt-5 text-xs font-bold tracking-[0.2em] text-lime-400 uppercase">
                 Training Workspace
             </p>
 
@@ -68,6 +117,99 @@ function submit() {
             @submit.prevent="submit"
             class="max-w-2xl space-y-6 rounded-2xl border border-white/10 bg-[#111611] p-6 sm:p-8"
         >
+            <!-- Workout Day -->
+            <div>
+                <label
+                    for="workout_day"
+                    class="mb-2 block text-sm font-semibold text-white"
+                >
+                    Hari Latihan
+                </label>
+
+                <select
+                    id="workout_day"
+                    v-model="form.workout_day"
+                    required
+                    class="w-full rounded-xl border border-white/10 bg-[#0b0d0c] px-4 py-3 text-white outline-none focus:border-lime-300"
+                >
+                    <option
+                        v-for="day in days"
+                        :key="day"
+                        :value="day"
+                    >
+                        {{ day }}
+                    </option>
+                </select>
+
+                <p
+                    v-if="form.errors.workout_day"
+                    class="mt-2 text-sm text-red-400"
+                >
+                    {{ form.errors.workout_day }}
+                </p>
+            </div>
+
+            <!-- Session Name -->
+            <div>
+                <label
+                    for="session_name"
+                    class="mb-2 block text-sm font-semibold text-white"
+                >
+                    Nama Sesi Latihan
+                </label>
+
+                <select
+                    id="session_name"
+                    v-model="selectedSession"
+                    required
+                    class="w-full rounded-xl border border-white/10 bg-[#0b0d0c] px-4 py-3 text-white outline-none focus:border-lime-300"
+                >
+                    <option
+                        v-for="session in sessionOptions"
+                        :key="session"
+                        :value="session"
+                    >
+                        {{ session }}
+                    </option>
+
+                    <option value="Custom">
+                        Custom / Lainnya
+                    </option>
+                </select>
+
+                <!-- Custom Session -->
+                <div v-if="selectedSession === 'Custom'" class="mt-3">
+                    <label
+                        for="custom_session"
+                        class="mb-2 block text-sm font-semibold text-white"
+                    >
+                        Nama Sesi Custom
+                    </label>
+
+                    <input
+                        id="custom_session"
+                        v-model="customSession"
+                        type="text"
+                        maxlength="100"
+                        required
+                        placeholder="Contoh: Arnold Split"
+                        class="w-full rounded-xl border border-white/10 bg-[#0b0d0c] px-4 py-3 text-white outline-none placeholder:text-gray-600 focus:border-lime-300"
+                    />
+                </div>
+
+                <p class="mt-2 text-xs text-gray-500">
+                    Pilih jenis sesi latihan atau buat nama sendiri melalui Custom.
+                </p>
+
+                <p
+                    v-if="form.errors.session_name"
+                    class="mt-2 text-sm text-red-400"
+                >
+                    {{ form.errors.session_name }}
+                </p>
+            </div>
+
+            <!-- Exercise Name -->
             <div>
                 <label
                     for="name"
@@ -86,11 +228,15 @@ function submit() {
                     class="w-full rounded-xl border border-white/10 bg-[#0b0d0c] px-4 py-3 text-white outline-none placeholder:text-gray-600 focus:border-lime-300"
                 />
 
-                <p v-if="form.errors.name" class="mt-2 text-sm text-red-400">
+                <p
+                    v-if="form.errors.name"
+                    class="mt-2 text-sm text-red-400"
+                >
                     {{ form.errors.name }}
                 </p>
             </div>
 
+            <!-- Muscle Group -->
             <div>
                 <label
                     for="muscle_group"
@@ -101,7 +247,7 @@ function submit() {
 
                 <select
                     id="muscle_group"
-                    v-model="form.muscle_group"
+                    v-model="selectedMuscleGroup"
                     required
                     class="w-full rounded-xl border border-white/10 bg-[#0b0d0c] px-4 py-3 text-white outline-none focus:border-lime-300"
                 >
@@ -112,7 +258,30 @@ function submit() {
                     >
                         {{ group.label }}
                     </option>
+
+                    <option value="Custom">
+                        Custom / Lainnya
+                    </option>
                 </select>
+
+                <div v-if="selectedMuscleGroup === 'Custom'" class="mt-3">
+                    <label
+                        for="custom_muscle_group"
+                        class="mb-2 block text-sm font-semibold text-white"
+                    >
+                        Nama Kelompok Otot
+                    </label>
+
+                    <input
+                        id="custom_muscle_group"
+                        v-model="customMuscleGroup"
+                        type="text"
+                        maxlength="100"
+                        required
+                        placeholder="Contoh: Traps, Neck, Adductors"
+                        class="w-full rounded-xl border border-white/10 bg-[#0b0d0c] px-4 py-3 text-white outline-none placeholder:text-gray-600 focus:border-lime-300"
+                    />
+                </div>
 
                 <p
                     v-if="form.errors.muscle_group"
@@ -122,6 +291,7 @@ function submit() {
                 </p>
             </div>
 
+            <!-- Sets and Reps -->
             <div class="grid gap-5 sm:grid-cols-2">
                 <div>
                     <label
@@ -176,6 +346,7 @@ function submit() {
                 </div>
             </div>
 
+            <!-- Weight -->
             <div>
                 <label
                     for="weight"
@@ -203,6 +374,7 @@ function submit() {
                 </p>
             </div>
 
+            <!-- Buttons -->
             <div class="flex flex-wrap gap-3 border-t border-white/10 pt-5">
                 <button
                     type="submit"

@@ -1,7 +1,7 @@
-
 <script setup lang="ts">
 import { Head, Link } from '@inertiajs/vue3';
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
+import axios from 'axios';
 
 interface WorkoutProgram {
     id: number;
@@ -14,11 +14,52 @@ interface AnalysisItem {
     total_exercises: number;
 }
 
+interface SessionAnalysis {
+    session_name: string;
+    total_sets: number;
+    total_exercises: number;
+    muscle_groups: AnalysisItem[];
+}
+
+interface DayAnalysis {
+    workout_day: string;
+    total_sets: number;
+    total_exercises: number;
+    sessions: SessionAnalysis[];
+}
+
 const props = defineProps<{
     programs: WorkoutProgram[];
     selectedProgram?: WorkoutProgram;
     analysis?: AnalysisItem[];
+    dayAnalysis?: DayAnalysis[];
+    aiRecommendation?: string | null;
 }>();
+
+const aiRecommendation = ref(props.aiRecommendation ?? '');
+const aiLoading = ref(false);
+const aiError = ref('');
+
+async function generateAIRecommendation() {
+    if (!props.selectedProgram) return;
+
+    aiLoading.value = true;
+    aiError.value = '';
+
+    try {
+        const response = await axios.post(
+            `/workout-programs/${props.selectedProgram.id}/ai-recommendation`
+        );
+
+        aiRecommendation.value = response.data.recommendation;
+    } catch (error: any) {
+        aiError.value =
+            error.response?.data?.message ||
+            'Gagal menghubungkan ke layanan AI. Silakan coba lagi.';
+    } finally {
+        aiLoading.value = false;
+    }
+}
 
 const totalSets = computed(() =>
     props.analysis?.reduce((total, item) => total + item.total_sets, 0) ?? 0
@@ -34,6 +75,12 @@ function getPercentage(sets: number): number {
     if (totalSets.value === 0) return 0;
 
     return Math.round((sets / totalSets.value) * 100);
+}
+
+function getSessionPercentage(sets: number, sessionTotal: number): number {
+    if (sessionTotal === 0) return 0;
+
+    return Math.round((sets / sessionTotal) * 100);
 }
 
 const averageSets = computed(() => {
@@ -80,7 +127,6 @@ function getEvaluation(sets: number) {
     };
 }
 
-
 const overallAnalysis = computed(() => {
     if (!props.analysis || props.analysis.length === 0) {
         return {
@@ -119,8 +165,6 @@ const overallAnalysis = computed(() => {
             'Evaluasi ini membandingkan distribusi set antar kelompok otot dalam program yang dipilih.',
     };
 });
-
-
 </script>
 
 <template>
@@ -290,6 +334,170 @@ const overallAnalysis = computed(() => {
                 </p>
             </div>
 
+            <!-- Workout Day and Session Analysis -->
+            <div class="rounded-2xl border border-white/10 bg-[#111611] p-6">
+                <div>
+                    <p class="text-xs font-bold tracking-widest text-lime-400 uppercase">
+                        Training Schedule Analysis
+                    </p>
+
+                    <h3 class="mt-2 text-lg font-bold text-white">
+                        Workout Day & Session Distribution
+                    </h3>
+
+                    <p class="mt-1 text-sm text-gray-400">
+                        Distribusi volume latihan berdasarkan hari, sesi, dan kelompok otot.
+                    </p>
+                </div>
+
+                <div
+                    v-if="dayAnalysis && dayAnalysis.length > 0"
+                    class="mt-6 space-y-6"
+                >
+                    <div
+                        v-for="day in dayAnalysis"
+                        :key="day.workout_day"
+                        class="space-y-4"
+                    >
+                        <!-- Day Summary -->
+                        <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-lime-300/20 bg-lime-300/5 p-4">
+                            <div>
+                                <p class="text-xs font-bold tracking-wider text-lime-400 uppercase">
+                                    Workout Day
+                                </p>
+
+                                <h4 class="mt-1 text-lg font-bold text-white">
+                                    {{ day.workout_day }}
+                                </h4>
+                            </div>
+
+                            <div class="text-right text-sm text-gray-400">
+                                <p>{{ day.total_exercises }} latihan</p>
+                                <p>{{ day.total_sets }} total set</p>
+                            </div>
+                        </div>
+
+                        <!-- Session Details -->
+                        <div
+                            v-for="session in day.sessions"
+                            :key="session.session_name"
+                            class="ml-2 space-y-4 border-l-2 border-white/10 py-2 pl-4 sm:ml-4 sm:pl-6"
+                        >
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <p class="text-xs font-semibold text-gray-500 uppercase">
+                                        Training Session
+                                    </p>
+
+                                    <h5 class="mt-1 font-bold text-lime-300">
+                                        {{ session.session_name }}
+                                    </h5>
+                                </div>
+
+                                <p class="text-xs text-gray-400">
+                                    {{ session.total_exercises }} latihan ·
+                                    {{ session.total_sets }} set
+                                </p>
+                            </div>
+
+                            <!-- Muscle Groups in Session -->
+                            <div class="space-y-4">
+                                <div
+                                    v-for="muscle in session.muscle_groups"
+                                    :key="muscle.muscle_group"
+                                >
+                                    <div class="mb-2 flex items-center justify-between gap-3">
+                                        <span class="text-sm font-semibold text-white">
+                                            {{ muscle.muscle_group }}
+                                        </span>
+
+                                        <span class="text-sm font-bold text-lime-300">
+                                            {{ muscle.total_sets }} set
+                                            <span class="ml-1 text-xs font-normal text-gray-500">
+                                                ({{ getSessionPercentage(muscle.total_sets, session.total_sets) }}%)
+                                            </span>
+                                        </span>
+                                    </div>
+
+                                    <div class="h-2 overflow-hidden rounded-full bg-white/10">
+                                        <div
+                                            class="h-full rounded-full bg-lime-300 transition-all duration-500"
+                                            :style="{ width: `${getSessionPercentage(muscle.total_sets, session.total_sets)}%` }"
+                                        ></div>
+                                    </div>
+
+                                    <p class="mt-1 text-xs text-gray-500">
+                                        {{ muscle.total_exercises }} exercises
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <p v-else class="mt-5 text-sm text-gray-400">
+                    Belum ada data hari dan sesi latihan.
+                </p>
+            </div>
+
+            <!-- AI Workout Recommendation -->
+            <div class="rounded-2xl border border-lime-300/20 bg-[#111611] p-6">
+                <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+                    <div>
+                        <p class="text-xs font-bold tracking-widest text-lime-400 uppercase">
+                            AI Powered Analysis
+                        </p>
+
+                        <h3 class="mt-2 text-xl font-bold text-white">
+                            AI Workout Recommendation
+                        </h3>
+
+                        <p class="mt-2 text-sm text-gray-400">
+                            Dapatkan analisis dan rekomendasi program latihan
+                            berdasarkan data aktualmu.
+                        </p>
+                    </div>
+
+                    <button
+                        @click="generateAIRecommendation"
+                        :disabled="aiLoading"
+                        class="inline-flex items-center justify-center rounded-full bg-lime-300 px-5 py-3 text-sm font-bold text-black transition hover:bg-lime-200 disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                        {{ aiLoading ? 'Menganalisis...' : 'Generate AI Recommendation' }}
+                    </button>
+                </div>
+
+                <div
+                    v-if="aiLoading"
+                    class="mt-6 rounded-xl bg-white/5 p-5 text-center"
+                >
+                    <p class="font-semibold text-lime-300">
+                        AI sedang menganalisis program latihan...
+                    </p>
+                    <p class="mt-2 text-sm text-gray-400">
+                        Mohon tunggu beberapa saat.
+                    </p>
+                </div>
+
+                <div
+                    v-if="aiError"
+                    class="mt-6 rounded-xl border border-red-500/20 bg-red-500/10 p-4 text-sm text-red-300"
+                >
+                    {{ aiError }}
+                </div>
+
+                <div
+                    v-if="aiRecommendation"
+                    class="mt-6 rounded-xl border border-lime-300/20 bg-black/20 p-5"
+                >
+                    <h4 class="mb-4 font-bold text-lime-300">
+                        Hasil Analisis AI
+                    </h4>
+
+                    <div class="text-sm leading-7 whitespace-pre-wrap text-gray-300">{{ aiRecommendation }}</div>
+                </div>
+            </div>
+
             <!-- Overall Analysis -->
             <div class="rounded-2xl border border-lime-300/20 bg-[#111611] p-6">
                 <p class="text-xs font-bold tracking-widest text-lime-400 uppercase">
@@ -313,7 +521,6 @@ const overallAnalysis = computed(() => {
                     jumlah set, bukan penilaian medis atau standar volume latihan ideal.
                 </p>
             </div>
-
         </section>
 
         <Link

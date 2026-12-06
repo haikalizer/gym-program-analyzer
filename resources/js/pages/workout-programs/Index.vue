@@ -10,8 +10,12 @@ interface WorkoutProgram {
     created_at: string;
 }
 
-defineProps<{
+const props = defineProps<{
     programs: WorkoutProgram[];
+    flash?: {
+        error?: string;
+        success?: string;
+    };
 }>();
 
 function deleteProgram(programId: number) {
@@ -27,6 +31,12 @@ function deleteProgram(programId: number) {
     <Head title="My Workout Programs" />
 
     <div class="min-h-full space-y-6 p-4 sm:p-6 lg:p-8">
+        <div
+            v-if="props.flash?.error"
+            class="rounded-xl border border-red-400/30 bg-red-400/10 p-4 text-sm text-red-300"
+        >
+            {{ props.flash.error }}
+        </div>
         <header class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
                 <p class="text-xs font-bold tracking-[0.2em] text-lime-400 uppercase">

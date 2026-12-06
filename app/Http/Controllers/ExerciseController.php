@@ -46,11 +46,17 @@ class ExerciseController extends Controller
         );
 
         $validated = $request->validate([
+            'workout_day' => [
+                'required',
+                'string',
+                'in:Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday',
+            ],
+            'session_name' => ['required', 'string', 'max:100'],
             'name' => ['required', 'string', 'max:100'],
             'muscle_group' => [
                 'required',
                 'string',
-                'in:Chest,Back,Shoulders,Biceps,Triceps,Quadriceps,Hamstrings,Glutes,Calves,Abs,Forearms',
+                'max:100',
             ],
             'sets' => ['required', 'integer', 'min:1', 'max:100'],
             'reps' => ['required', 'integer', 'min:1', 'max:1000'],
@@ -99,11 +105,17 @@ class ExerciseController extends Controller
         );
 
         $validated = $request->validate([
+            'workout_day' => [
+                'required',
+                'string',
+                'in:Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday',
+            ],
+            'session_name' => ['required', 'string', 'max:100'],
             'name' => ['required', 'string', 'max:100'],
             'muscle_group' => [
                 'required',
                 'string',
-                'in:Chest,Back,Shoulders,Biceps,Triceps,Quadriceps,Hamstrings,Glutes,Calves,Abs,Forearms',
+                'max:100',
             ],
             'sets' => ['required', 'integer', 'min:1', 'max:100'],
             'reps' => ['required', 'integer', 'min:1', 'max:1000'],

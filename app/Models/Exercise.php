@@ -9,6 +9,8 @@ class Exercise extends Model
 {
     protected $fillable = [
         'workout_program_id',
+        'workout_day',
+        'session_name',
         'name',
         'muscle_group',
         'sets',

@@ -362,14 +362,12 @@ const quickActions = [
         <section
             class="rounded-3xl border border-lime-300/20 bg-gradient-to-r from-[#182018] to-[#111611] p-6 sm:p-8"
         >
-            <div
-                class="flex flex-col justify-between gap-6 md:flex-row md:items-center"
-            >
+            <div class="flex flex-col justify-between gap-6 md:flex-row md:items-center">
                 <div class="max-w-xl">
                     <span
                         class="rounded-full bg-lime-300 px-3 py-1 text-xs font-black text-black"
                     >
-                        PREMIUM
+                        PREMIUM MEMBERSHIP
                     </span>
 
                     <h2 class="mt-4 text-2xl font-black text-white">
@@ -377,21 +375,29 @@ const quickActions = [
                     </h2>
 
                     <p class="mt-3 text-sm leading-7 text-gray-400">
-                        Paket Premium direncanakan untuk memberikan kuota
-                        analisis AI lebih besar, riwayat lebih lengkap, dan
-                        evaluasi program yang lebih mendalam.
+                        Tingkatkan pengalaman latihan dengan akses program tanpa batas,
+                        rekomendasi AI tanpa batas, dan riwayat analisis AI.
                     </p>
+
+                    <ul class="mt-4 space-y-2 text-sm text-gray-300">
+                        <li>✓ Unlimited Workout Programs</li>
+                        <li>✓ Unlimited AI Recommendations</li>
+                        <li>✓ AI Recommendation History</li>
+                    </ul>
                 </div>
 
                 <div class="shrink-0">
-                    <span
-                        class="inline-flex rounded-full border border-white/15 px-5 py-3 text-sm font-semibold text-gray-400"
+                    <Link
+                        href="/premium"
+                        class="inline-flex items-center justify-center gap-2 rounded-full bg-lime-300 px-6 py-3 text-sm font-bold text-black transition hover:bg-lime-200"
                     >
-                        Premium — Coming Next
-                    </span>
+                        Lihat Premium
+                        <span>→</span>
+                    </Link>
                 </div>
             </div>
         </section>
+
 
         <footer
             class="border-t border-white/10 pt-5 text-center text-xs text-gray-500"

@@ -30,12 +30,20 @@ class WorkoutProgramController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
+        $user = $request->user();
+
+        // Batas maksimal 3 program untuk akun Free
+        if (!$user->is_premium && $user->workoutPrograms()->count() >= 1) {
+            return to_route('workout-programs.index')
+                ->with('error', 'Akun Free hanya dapat membuat 1 program latihan. Silakan upgrade ke akun Premium untuk membuat lebih banyak program.');
+        }
+
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:100'],
             'description' => ['nullable', 'string', 'max:1000'],
         ]);
 
-        $request->user()->workoutPrograms()->create($validated);
+        $user->workoutPrograms()->create($validated);
 
         return to_route('workout-programs.index')
             ->with('success', 'Program latihan berhasil dibuat.');
