@@ -1,4 +1,3 @@
-
 <script setup lang="ts">
 import { Head, Link, router } from '@inertiajs/vue3';
 
@@ -19,7 +18,9 @@ const props = defineProps<{
 }>();
 
 function deleteProgram(programId: number) {
-    if (!confirm('Yakin ingin menghapus program ini beserta semua latihannya?')) {
+    if (
+        !confirm('Yakin ingin menghapus program ini beserta semua latihannya?')
+    ) {
         return;
     }
 
@@ -37,15 +38,17 @@ function deleteProgram(programId: number) {
         >
             {{ props.flash.error }}
         </div>
-        <header class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <header
+            class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center"
+        >
             <div>
-                <p class="text-xs font-bold tracking-[0.2em] text-lime-400 uppercase">
+                <p
+                    class="text-xs font-bold tracking-[0.2em] text-lime-400 uppercase"
+                >
                     Training Workspace
                 </p>
 
-                <h1 class="mt-3 text-3xl font-black text-white">
-                    My Programs
-                </h1>
+                <h1 class="mt-3 text-3xl font-black text-white">My Programs</h1>
 
                 <p class="mt-2 text-sm text-gray-400">
                     Kelola semua program latihanmu.
@@ -62,9 +65,7 @@ function deleteProgram(programId: number) {
         </header>
 
         <div class="rounded-2xl border border-white/10 bg-[#111611] p-5">
-            <p class="text-sm text-gray-400">
-                Total Workout Programs
-            </p>
+            <p class="text-sm text-gray-400">Total Workout Programs</p>
 
             <p class="mt-2 text-4xl font-black text-lime-300">
                 {{ programs.length }}
@@ -88,16 +89,23 @@ function deleteProgram(programId: number) {
                             </h2>
 
                             <p class="mt-2 text-sm leading-6 text-gray-400">
-                                {{ program.description || 'Tidak ada deskripsi.' }}
+                                {{
+                                    program.description ||
+                                    'Tidak ada deskripsi.'
+                                }}
                             </p>
                         </div>
 
-                        <span class="rounded-lg bg-lime-300/10 px-3 py-1 text-xs font-bold text-lime-300">
+                        <span
+                            class="rounded-lg bg-lime-300/10 px-3 py-1 text-xs font-bold text-lime-300"
+                        >
                             #{{ program.id }}
                         </span>
                     </div>
 
-                    <div class="mt-6 flex items-center justify-between border-t border-white/10 pt-4 text-xs text-gray-500">
+                    <div
+                        class="mt-6 flex items-center justify-between border-t border-white/10 pt-4 text-xs text-gray-500"
+                    >
                         <span>{{ program.exercises_count }} exercises</span>
 
                         <span>
@@ -115,7 +123,9 @@ function deleteProgram(programId: number) {
                     </div>
                 </Link>
 
-                <div class="mt-4 flex justify-end border-t border-white/10 pt-4">
+                <div
+                    class="mt-4 flex justify-end border-t border-white/10 pt-4"
+                >
                     <button
                         type="button"
                         @click="deleteProgram(program.id)"
@@ -131,7 +141,9 @@ function deleteProgram(programId: number) {
             v-else
             class="rounded-2xl border border-dashed border-white/15 bg-[#111611] px-6 py-14 text-center"
         >
-            <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-lime-300/10 text-3xl text-lime-300">
+            <div
+                class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-lime-300/10 text-3xl text-lime-300"
+            >
                 +
             </div>
 

@@ -27,8 +27,12 @@ function simulatePayment(outcome: 'success' | 'failed' | 'cancelled') {
 <template>
     <Head title="Payment Checkout" />
 
-    <div class="flex min-h-screen items-center justify-center bg-[#0b0d0c] px-4 py-10 text-white">
-        <div class="w-full max-w-xl rounded-3xl border border-white/10 bg-[#111611] p-6 sm:p-10">
+    <div
+        class="flex min-h-screen items-center justify-center bg-[#0b0d0c] px-4 py-10 text-white"
+    >
+        <div
+            class="w-full max-w-xl rounded-3xl border border-white/10 bg-[#111611] p-6 sm:p-10"
+        >
             <Link
                 href="/premium"
                 class="text-sm text-lime-400 hover:text-lime-300"
@@ -37,13 +41,13 @@ function simulatePayment(outcome: 'success' | 'failed' | 'cancelled') {
             </Link>
 
             <div class="mt-8 text-center">
-                <p class="text-xs font-bold tracking-[0.3em] text-lime-400 uppercase">
+                <p
+                    class="text-xs font-bold tracking-[0.3em] text-lime-400 uppercase"
+                >
                     Payment Sandbox
                 </p>
 
-                <h1 class="mt-3 text-3xl font-black">
-                    Checkout Premium
-                </h1>
+                <h1 class="mt-3 text-3xl font-black">Checkout Premium</h1>
 
                 <p class="mt-2 text-sm text-gray-400">
                     Ini merupakan simulasi pembayaran untuk pengujian aplikasi.
@@ -79,7 +83,11 @@ function simulatePayment(outcome: 'success' | 'failed' | 'cancelled') {
                     :disabled="form.processing || payment.status !== 'pending'"
                     class="w-full rounded-xl bg-lime-300 px-5 py-4 font-bold text-black transition hover:bg-lime-200 disabled:opacity-50"
                 >
-                    {{ form.processing ? 'Memproses...' : 'Simulasikan Pembayaran Berhasil' }}
+                    {{
+                        form.processing
+                            ? 'Memproses...'
+                            : 'Simulasikan Pembayaran Berhasil'
+                    }}
                 </button>
 
                 <button

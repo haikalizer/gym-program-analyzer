@@ -34,32 +34,44 @@ function checkout() {
             </Link>
 
             <div class="mt-8 text-center">
-                <p class="text-xs font-bold uppercase tracking-[0.3em] text-lime-400">
+                <p
+                    class="text-xs font-bold tracking-[0.3em] text-lime-400 uppercase"
+                >
                     Gym Program Analyzer
                 </p>
 
-                <h1 class="mt-3 text-4xl font-black">
-                    Premium Membership
-                </h1>
+                <h1 class="mt-3 text-4xl font-black">Premium Membership</h1>
 
                 <p class="mt-3 text-gray-400">
                     Tingkatkan pengalaman analisis program latihanmu.
                 </p>
             </div>
 
-            <div class="mx-auto mt-10 max-w-2xl rounded-3xl border border-lime-300/30 bg-[#111611] p-6 sm:p-10">
+            <div
+                class="mx-auto mt-10 max-w-2xl rounded-3xl border border-lime-300/30 bg-[#111611] p-6 sm:p-10"
+            >
                 <div class="text-center">
-                    <span class="rounded-full bg-lime-300/10 px-4 py-2 text-xs font-bold text-lime-300">
-                        {{ props.isPremium ? 'PREMIUM MEMBER' : 'FREE MEMBERSHIP' }}
+                    <span
+                        class="rounded-full bg-lime-300/10 px-4 py-2 text-xs font-bold text-lime-300"
+                    >
+                        {{
+                            props.isPremium
+                                ? 'PREMIUM MEMBER'
+                                : 'FREE MEMBERSHIP'
+                        }}
                     </span>
 
                     <h2 class="mt-6 text-2xl font-black">
-                        {{ props.isPremium ? 'Kamu sudah Premium!' : 'Unlock Premium Features' }}
+                        {{
+                            props.isPremium
+                                ? 'Kamu sudah Premium!'
+                                : 'Unlock Premium Features'
+                        }}
                     </h2>
 
                     <p class="mt-3 text-gray-400">
-                        Akses fitur eksklusif untuk membantu menganalisis
-                        dan mengembangkan program latihan.
+                        Akses fitur eksklusif untuk membantu menganalisis dan
+                        mengembangkan program latihan.
                     </p>
                 </div>
 
@@ -77,9 +89,12 @@ function checkout() {
                     <div class="flex gap-3">
                         <span class="text-lime-300">✓</span>
                         <div>
-                            <p class="font-semibold">Unlimited AI Recommendation</p>
+                            <p class="font-semibold">
+                                Unlimited AI Recommendation
+                            </p>
                             <p class="text-sm text-gray-400">
-                                Akses rekomendasi AI tanpa batas penggunaan aplikasi.
+                                Akses rekomendasi AI tanpa batas penggunaan
+                                aplikasi.
                             </p>
                         </div>
                     </div>
@@ -87,9 +102,12 @@ function checkout() {
                     <div class="flex gap-3">
                         <span class="text-lime-300">✓</span>
                         <div>
-                            <p class="font-semibold">AI Recommendation History</p>
+                            <p class="font-semibold">
+                                AI Recommendation History
+                            </p>
                             <p class="text-sm text-gray-400">
-                                Fitur riwayat rekomendasi AI akan tersedia sebagai fitur Premium.
+                                Fitur riwayat rekomendasi AI akan tersedia
+                                sebagai fitur Premium.
                             </p>
                         </div>
                     </div>
@@ -97,7 +115,9 @@ function checkout() {
                     <div class="flex gap-3">
                         <span class="text-lime-300">✓</span>
                         <div>
-                            <p class="font-semibold">Advanced Muscle Analysis</p>
+                            <p class="font-semibold">
+                                Advanced Muscle Analysis
+                            </p>
                             <p class="text-sm text-gray-400">
                                 Analisis lanjutan distribusi volume latihan.
                             </p>
@@ -111,7 +131,9 @@ function checkout() {
                     :disabled="form.processing"
                     class="mt-10 w-full rounded-full bg-lime-300 px-6 py-4 font-bold text-black transition hover:bg-lime-200 disabled:opacity-50"
                 >
-                    {{ form.processing ? 'Memproses...' : 'Upgrade ke Premium' }}
+                    {{
+                        form.processing ? 'Memproses...' : 'Upgrade ke Premium'
+                    }}
                 </button>
 
                 <div
@@ -138,15 +160,23 @@ function checkout() {
                     class="mt-4 flex flex-col justify-between gap-3 rounded-xl border border-white/10 bg-[#111611] p-5 sm:flex-row sm:items-center"
                 >
                     <div>
-                        <p class="font-semibold">{{ payment.transaction_code }}</p>
+                        <p class="font-semibold">
+                            {{ payment.transaction_code }}
+                        </p>
                         <p class="mt-1 text-sm text-gray-400">
-                            Rp{{ Number(payment.amount).toLocaleString('id-ID') }}
+                            Rp{{
+                                Number(payment.amount).toLocaleString('id-ID')
+                            }}
                         </p>
                     </div>
 
                     <span
                         class="text-sm font-bold uppercase"
-                        :class="payment.status === 'paid' ? 'text-lime-300' : 'text-yellow-400'"
+                        :class="
+                            payment.status === 'paid'
+                                ? 'text-lime-300'
+                                : 'text-yellow-400'
+                        "
                     >
                         {{ payment.status }}
                     </span>

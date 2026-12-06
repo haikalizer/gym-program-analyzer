@@ -1,4 +1,3 @@
-
 <script setup lang="ts">
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import { ref } from 'vue';
@@ -64,27 +63,23 @@ const muscleGroups = [
 const existingSession = props.exercise.session_name ?? '';
 
 const selectedSession = ref(
-    sessionOptions.includes(existingSession)
-        ? existingSession
-        : 'Custom',
+    sessionOptions.includes(existingSession) ? existingSession : 'Custom',
 );
 
 const customSession = ref(
-    sessionOptions.includes(existingSession)
-        ? ''
-        : existingSession,
+    sessionOptions.includes(existingSession) ? '' : existingSession,
 );
 
 const existingMuscleGroup = props.exercise.muscle_group;
 
 const selectedMuscleGroup = ref(
-    muscleGroups.some(group => group.value === existingMuscleGroup)
+    muscleGroups.some((group) => group.value === existingMuscleGroup)
         ? existingMuscleGroup
         : 'Custom',
 );
 
 const customMuscleGroup = ref(
-    muscleGroups.some(group => group.value === existingMuscleGroup)
+    muscleGroups.some((group) => group.value === existingMuscleGroup)
         ? ''
         : existingMuscleGroup,
 );
@@ -98,8 +93,6 @@ const form = useForm({
     reps: props.exercise.reps,
     weight: Number(props.exercise.weight),
 });
-
-
 
 function submit() {
     form.session_name =
@@ -134,13 +127,13 @@ function submit() {
                 ← Kembali ke Program
             </Link>
 
-            <p class="mt-5 text-xs font-bold tracking-[0.2em] text-lime-400 uppercase">
+            <p
+                class="mt-5 text-xs font-bold tracking-[0.2em] text-lime-400 uppercase"
+            >
                 Training Workspace
             </p>
 
-            <h1 class="mt-3 text-3xl font-black text-white">
-                Edit Latihan
-            </h1>
+            <h1 class="mt-3 text-3xl font-black text-white">Edit Latihan</h1>
 
             <p class="mt-2 text-sm text-gray-400">
                 Program: {{ program.name }}
@@ -166,16 +159,15 @@ function submit() {
                     required
                     class="w-full rounded-xl border border-white/10 bg-[#0b0d0c] px-4 py-3 text-white outline-none focus:border-lime-300"
                 >
-                    <option
-                        v-for="day in days"
-                        :key="day"
-                        :value="day"
-                    >
+                    <option v-for="day in days" :key="day" :value="day">
                         {{ day }}
                     </option>
                 </select>
 
-                <p v-if="form.errors.workout_day" class="mt-2 text-sm text-red-400">
+                <p
+                    v-if="form.errors.workout_day"
+                    class="mt-2 text-sm text-red-400"
+                >
                     {{ form.errors.workout_day }}
                 </p>
             </div>
@@ -225,7 +217,10 @@ function submit() {
                     />
                 </div>
 
-                <p v-if="form.errors.session_name" class="mt-2 text-sm text-red-400">
+                <p
+                    v-if="form.errors.session_name"
+                    class="mt-2 text-sm text-red-400"
+                >
                     {{ form.errors.session_name }}
                 </p>
             </div>
@@ -276,9 +271,7 @@ function submit() {
                         {{ group.label }}
                     </option>
 
-                    <option value="Custom">
-                        Custom / Lainnya
-                    </option>
+                    <option value="Custom">Custom / Lainnya</option>
                 </select>
 
                 <div v-if="selectedMuscleGroup === 'Custom'" class="mt-3">
@@ -300,7 +293,10 @@ function submit() {
                     />
                 </div>
 
-                <p v-if="form.errors.muscle_group" class="mt-2 text-sm text-red-400">
+                <p
+                    v-if="form.errors.muscle_group"
+                    class="mt-2 text-sm text-red-400"
+                >
                     {{ form.errors.muscle_group }}
                 </p>
             </div>
@@ -308,7 +304,10 @@ function submit() {
             <!-- Sets and Reps -->
             <div class="grid gap-5 sm:grid-cols-2">
                 <div>
-                    <label for="sets" class="mb-2 block text-sm font-semibold text-white">
+                    <label
+                        for="sets"
+                        class="mb-2 block text-sm font-semibold text-white"
+                    >
                         Jumlah Set
                     </label>
 
@@ -322,13 +321,19 @@ function submit() {
                         class="w-full rounded-xl border border-white/10 bg-[#0b0d0c] px-4 py-3 text-white outline-none focus:border-lime-300"
                     />
 
-                    <p v-if="form.errors.sets" class="mt-2 text-sm text-red-400">
+                    <p
+                        v-if="form.errors.sets"
+                        class="mt-2 text-sm text-red-400"
+                    >
                         {{ form.errors.sets }}
                     </p>
                 </div>
 
                 <div>
-                    <label for="reps" class="mb-2 block text-sm font-semibold text-white">
+                    <label
+                        for="reps"
+                        class="mb-2 block text-sm font-semibold text-white"
+                    >
                         Repetisi per Set
                     </label>
 
@@ -342,7 +347,10 @@ function submit() {
                         class="w-full rounded-xl border border-white/10 bg-[#0b0d0c] px-4 py-3 text-white outline-none focus:border-lime-300"
                     />
 
-                    <p v-if="form.errors.reps" class="mt-2 text-sm text-red-400">
+                    <p
+                        v-if="form.errors.reps"
+                        class="mt-2 text-sm text-red-400"
+                    >
                         {{ form.errors.reps }}
                     </p>
                 </div>
@@ -350,7 +358,10 @@ function submit() {
 
             <!-- Weight -->
             <div>
-                <label for="weight" class="mb-2 block text-sm font-semibold text-white">
+                <label
+                    for="weight"
+                    class="mb-2 block text-sm font-semibold text-white"
+                >
                     Beban (kg)
                 </label>
 

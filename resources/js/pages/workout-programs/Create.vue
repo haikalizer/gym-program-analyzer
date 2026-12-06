@@ -51,13 +51,10 @@ function submit() {
                     maxlength="100"
                     required
                     placeholder="Contoh: Push Pull Legs"
-                    class="w-full rounded-xl border border-white/10 bg-[#0b0d0c] px-4 py-3 text-white outline-none transition placeholder:text-gray-600 focus:border-lime-300"
+                    class="w-full rounded-xl border border-white/10 bg-[#0b0d0c] px-4 py-3 text-white transition outline-none placeholder:text-gray-600 focus:border-lime-300"
                 />
 
-                <p
-                    v-if="form.errors.name"
-                    class="mt-2 text-sm text-red-400"
-                >
+                <p v-if="form.errors.name" class="mt-2 text-sm text-red-400">
                     {{ form.errors.name }}
                 </p>
             </div>
@@ -68,9 +65,7 @@ function submit() {
                     class="mb-2 block text-sm font-semibold text-white"
                 >
                     Deskripsi
-                    <span class="font-normal text-gray-500">
-                        (opsional)
-                    </span>
+                    <span class="font-normal text-gray-500"> (opsional) </span>
                 </label>
 
                 <textarea
@@ -79,7 +74,7 @@ function submit() {
                     rows="4"
                     maxlength="1000"
                     placeholder="Contoh: Program latihan 4 hari dalam seminggu."
-                    class="w-full resize-y rounded-xl border border-white/10 bg-[#0b0d0c] px-4 py-3 text-white outline-none transition placeholder:text-gray-600 focus:border-lime-300"
+                    class="w-full resize-y rounded-xl border border-white/10 bg-[#0b0d0c] px-4 py-3 text-white transition outline-none placeholder:text-gray-600 focus:border-lime-300"
                 ></textarea>
 
                 <p
@@ -96,11 +91,7 @@ function submit() {
                     :disabled="form.processing"
                     class="rounded-full bg-lime-300 px-6 py-3 text-sm font-bold text-black transition hover:bg-lime-200 disabled:cursor-not-allowed disabled:opacity-50"
                 >
-                    {{
-                        form.processing
-                            ? 'Menyimpan...'
-                            : 'Simpan Program'
-                    }}
+                    {{ form.processing ? 'Menyimpan...' : 'Simpan Program' }}
                 </button>
 
                 <Link

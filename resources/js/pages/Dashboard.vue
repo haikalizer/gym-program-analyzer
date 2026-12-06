@@ -58,8 +58,7 @@ const quickActions = [
     {
         number: '01',
         title: 'Create Workout Program',
-        description:
-            'Buat program latihan baru dan tentukan jadwal latihanmu.',
+        description: 'Buat program latihan baru dan tentukan jadwal latihanmu.',
         icon: '+',
         status: 'Available now',
     },
@@ -91,7 +90,7 @@ const quickActions = [
             class="relative overflow-hidden rounded-3xl border border-white/10 bg-[#111611] p-6 sm:p-8"
         >
             <div
-                class="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-lime-300/10 blur-3xl"
+                class="pointer-events-none absolute -top-20 -right-16 h-64 w-64 rounded-full bg-lime-300/10 blur-3xl"
             ></div>
 
             <div class="relative z-10">
@@ -110,8 +109,8 @@ const quickActions = [
                 </h1>
 
                 <p class="mt-3 max-w-2xl text-sm leading-7 text-gray-400">
-                    Kelola program gym, pantau distribusi latihan, dan
-                    evaluasi keseimbangan kelompok otot dari satu dashboard.
+                    Kelola program gym, pantau distribusi latihan, dan evaluasi
+                    keseimbangan kelompok otot dari satu dashboard.
                 </p>
 
                 <div class="mt-6 flex flex-wrap gap-3">
@@ -127,7 +126,7 @@ const quickActions = [
                         href="/workout-programs"
                         class="inline-flex items-center rounded-full border border-white/15 px-5 py-3 text-sm font-semibold text-white transition hover:border-lime-300/40"
                     >
-                         My Programs
+                        My Programs
                     </Link>
                 </div>
             </div>
@@ -136,9 +135,7 @@ const quickActions = [
         <!-- Statistics -->
         <section>
             <div class="mb-4">
-                <h2 class="text-lg font-bold text-white">
-                    Training Overview
-                </h2>
+                <h2 class="text-lg font-bold text-white">Training Overview</h2>
                 <p class="mt-1 text-sm text-gray-400">
                     Ringkasan aktivitas latihanmu.
                 </p>
@@ -181,25 +178,26 @@ const quickActions = [
         <!-- Quick Actions -->
         <section id="quick-actions">
             <div class="mb-4">
-                <h2 class="text-lg font-bold text-white">
-                    Explore Features
-                </h2>
+                <h2 class="text-lg font-bold text-white">Explore Features</h2>
                 <p class="mt-1 text-sm text-gray-400">
                     Fitur utama Gym Program Analyzer.
                 </p>
             </div>
 
-            
             <div class="grid gap-4 lg:grid-cols-3">
                 <Link
                     href="/workout-programs/create"
                     class="group rounded-2xl border border-white/10 bg-[#111611] p-5 transition hover:border-lime-300/30"
                 >
                     <div class="flex items-center justify-between">
-                        <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-lime-300/10 text-2xl font-bold text-lime-300">
+                        <div
+                            class="flex h-12 w-12 items-center justify-center rounded-xl bg-lime-300/10 text-2xl font-bold text-lime-300"
+                        >
                             +
                         </div>
-                        <span class="text-xs font-semibold text-gray-600">01</span>
+                        <span class="text-xs font-semibold text-gray-600"
+                            >01</span
+                        >
                     </div>
 
                     <h3 class="mt-5 text-base font-bold text-white">
@@ -210,22 +208,27 @@ const quickActions = [
                         Buat program latihan baru dan tentukan jadwal latihanmu.
                     </p>
 
-                    <div class="mt-5 border-t border-white/10 pt-4 text-xs font-semibold text-lime-300">
+                    <div
+                        class="mt-5 border-t border-white/10 pt-4 text-xs font-semibold text-lime-300"
+                    >
                         Available now →
                     </div>
                 </Link>
 
-                
                 <Link
                     href="/muscle-balance"
                     class="group rounded-2xl border border-white/10 bg-[#111611] p-5 transition hover:border-lime-300/30"
                 >
                     <div class="flex items-center justify-between">
-                        <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-lime-300/10 text-2xl font-bold text-lime-300">
+                        <div
+                            class="flex h-12 w-12 items-center justify-center rounded-xl bg-lime-300/10 text-2xl font-bold text-lime-300"
+                        >
                             ◫
                         </div>
 
-                        <span class="text-xs font-semibold text-gray-600">02</span>
+                        <span class="text-xs font-semibold text-gray-600"
+                            >02</span
+                        >
                     </div>
 
                     <h3 class="mt-5 text-base font-bold text-white">
@@ -233,21 +236,29 @@ const quickActions = [
                     </h3>
 
                     <p class="mt-2 min-h-12 text-sm leading-6 text-gray-400">
-                        Evaluasi distribusi jumlah set pada setiap kelompok otot.
+                        Evaluasi distribusi jumlah set pada setiap kelompok
+                        otot.
                     </p>
 
-                    <div class="mt-5 border-t border-white/10 pt-4 text-xs font-semibold text-lime-300">
+                    <div
+                        class="mt-5 border-t border-white/10 pt-4 text-xs font-semibold text-lime-300"
+                    >
                         Available now →
                     </div>
                 </Link>
 
-
-                <article class="rounded-2xl border border-white/10 bg-[#111611] p-5 opacity-70">
+                <article
+                    class="rounded-2xl border border-white/10 bg-[#111611] p-5 opacity-70"
+                >
                     <div class="flex items-center justify-between">
-                        <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-lime-300/10 text-2xl font-bold text-lime-300">
+                        <div
+                            class="flex h-12 w-12 items-center justify-center rounded-xl bg-lime-300/10 text-2xl font-bold text-lime-300"
+                        >
                             ✳
                         </div>
-                        <span class="text-xs font-semibold text-gray-600">03</span>
+                        <span class="text-xs font-semibold text-gray-600"
+                            >03</span
+                        >
                     </div>
 
                     <h3 class="mt-5 text-base font-bold text-white">
@@ -255,25 +266,25 @@ const quickActions = [
                     </h3>
 
                     <p class="mt-2 min-h-12 text-sm leading-6 text-gray-400">
-                        Unggah foto latihan untuk mendapatkan analisis teknik dasar.
+                        Unggah foto latihan untuk mendapatkan analisis teknik
+                        dasar.
                     </p>
 
-                    <div class="mt-5 border-t border-white/10 pt-4 text-xs font-semibold text-lime-300">
+                    <div
+                        class="mt-5 border-t border-white/10 pt-4 text-xs font-semibold text-lime-300"
+                    >
                         Coming next
                     </div>
                 </article>
             </div>
-
         </section>
 
         <!-- Programs -->
-       <!-- Programs -->
+        <!-- Programs -->
         <section id="your-programs">
             <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
                 <div>
-                    <h2 class="text-lg font-bold text-white">
-                        My Programs
-                    </h2>
+                    <h2 class="text-lg font-bold text-white">My Programs</h2>
 
                     <p class="mt-1 text-sm text-gray-400">
                         Program latihan yang kamu buat.
@@ -308,9 +319,7 @@ const quickActions = [
                     <div
                         class="mt-5 flex items-center justify-between border-t border-white/10 pt-4 text-xs text-gray-500"
                     >
-                        <span>
-                            {{ program.exercises_count }} exercises
-                        </span>
+                        <span> {{ program.exercises_count }} exercises </span>
 
                         <span>
                             {{
@@ -336,7 +345,9 @@ const quickActions = [
                     Belum ada program latihan
                 </h3>
 
-                <p class="mx-auto mt-2 max-w-md text-sm leading-6 text-gray-400">
+                <p
+                    class="mx-auto mt-2 max-w-md text-sm leading-6 text-gray-400"
+                >
                     Buat program pertamamu untuk mulai mencatat latihan gym.
                 </p>
 
@@ -362,7 +373,9 @@ const quickActions = [
         <section
             class="rounded-3xl border border-lime-300/20 bg-gradient-to-r from-[#182018] to-[#111611] p-6 sm:p-8"
         >
-            <div class="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+            <div
+                class="flex flex-col justify-between gap-6 md:flex-row md:items-center"
+            >
                 <div class="max-w-xl">
                     <span
                         class="rounded-full bg-lime-300 px-3 py-1 text-xs font-black text-black"
@@ -375,8 +388,9 @@ const quickActions = [
                     </h2>
 
                     <p class="mt-3 text-sm leading-7 text-gray-400">
-                        Tingkatkan pengalaman latihan dengan akses program tanpa batas,
-                        rekomendasi AI tanpa batas, dan riwayat analisis AI.
+                        Tingkatkan pengalaman latihan dengan akses program tanpa
+                        batas, rekomendasi AI tanpa batas, dan riwayat analisis
+                        AI.
                     </p>
 
                     <ul class="mt-4 space-y-2 text-sm text-gray-300">
@@ -397,7 +411,6 @@ const quickActions = [
                 </div>
             </div>
         </section>
-
 
         <footer
             class="border-t border-white/10 pt-5 text-center text-xs text-gray-500"

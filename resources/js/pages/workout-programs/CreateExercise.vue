@@ -1,4 +1,3 @@
-
 <script setup lang="ts">
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import { ref } from 'vue';
@@ -44,9 +43,7 @@ const customMuscleGroup = ref('');
 const requestedDay = new URLSearchParams(window.location.search).get('day');
 
 const form = useForm({
-    workout_day: days.includes(requestedDay ?? '')
-        ? requestedDay!
-        : 'Monday',
+    workout_day: days.includes(requestedDay ?? '') ? requestedDay! : 'Monday',
     session_name: 'Chest Day',
     name: '',
     muscle_group: 'Chest',
@@ -100,13 +97,13 @@ function submit() {
                 ← Kembali ke Program
             </Link>
 
-            <p class="mt-5 text-xs font-bold tracking-[0.2em] text-lime-400 uppercase">
+            <p
+                class="mt-5 text-xs font-bold tracking-[0.2em] text-lime-400 uppercase"
+            >
                 Training Workspace
             </p>
 
-            <h1 class="mt-3 text-3xl font-black text-white">
-                Tambah Latihan
-            </h1>
+            <h1 class="mt-3 text-3xl font-black text-white">Tambah Latihan</h1>
 
             <p class="mt-2 text-sm text-gray-400">
                 Program: {{ program.name }}
@@ -132,11 +129,7 @@ function submit() {
                     required
                     class="w-full rounded-xl border border-white/10 bg-[#0b0d0c] px-4 py-3 text-white outline-none focus:border-lime-300"
                 >
-                    <option
-                        v-for="day in days"
-                        :key="day"
-                        :value="day"
-                    >
+                    <option v-for="day in days" :key="day" :value="day">
                         {{ day }}
                     </option>
                 </select>
@@ -172,9 +165,7 @@ function submit() {
                         {{ session }}
                     </option>
 
-                    <option value="Custom">
-                        Custom / Lainnya
-                    </option>
+                    <option value="Custom">Custom / Lainnya</option>
                 </select>
 
                 <!-- Custom Session -->
@@ -198,7 +189,8 @@ function submit() {
                 </div>
 
                 <p class="mt-2 text-xs text-gray-500">
-                    Pilih jenis sesi latihan atau buat nama sendiri melalui Custom.
+                    Pilih jenis sesi latihan atau buat nama sendiri melalui
+                    Custom.
                 </p>
 
                 <p
@@ -228,10 +220,7 @@ function submit() {
                     class="w-full rounded-xl border border-white/10 bg-[#0b0d0c] px-4 py-3 text-white outline-none placeholder:text-gray-600 focus:border-lime-300"
                 />
 
-                <p
-                    v-if="form.errors.name"
-                    class="mt-2 text-sm text-red-400"
-                >
+                <p v-if="form.errors.name" class="mt-2 text-sm text-red-400">
                     {{ form.errors.name }}
                 </p>
             </div>
@@ -259,9 +248,7 @@ function submit() {
                         {{ group.label }}
                     </option>
 
-                    <option value="Custom">
-                        Custom / Lainnya
-                    </option>
+                    <option value="Custom">Custom / Lainnya</option>
                 </select>
 
                 <div v-if="selectedMuscleGroup === 'Custom'" class="mt-3">
@@ -366,10 +353,7 @@ function submit() {
                     class="w-full rounded-xl border border-white/10 bg-[#0b0d0c] px-4 py-3 text-white outline-none focus:border-lime-300"
                 />
 
-                <p
-                    v-if="form.errors.weight"
-                    class="mt-2 text-sm text-red-400"
-                >
+                <p v-if="form.errors.weight" class="mt-2 text-sm text-red-400">
                     {{ form.errors.weight }}
                 </p>
             </div>
@@ -381,11 +365,7 @@ function submit() {
                     :disabled="form.processing"
                     class="rounded-full bg-lime-300 px-6 py-3 text-sm font-bold text-black transition hover:bg-lime-200 disabled:opacity-50"
                 >
-                    {{
-                        form.processing
-                            ? 'Menyimpan...'
-                            : 'Simpan Latihan'
-                    }}
+                    {{ form.processing ? 'Menyimpan...' : 'Simpan Latihan' }}
                 </button>
 
                 <Link

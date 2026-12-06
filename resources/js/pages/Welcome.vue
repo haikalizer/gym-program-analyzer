@@ -34,16 +34,11 @@ const features = [
         class="min-h-screen overflow-hidden bg-[#0b0d0c] text-white selection:bg-lime-300 selection:text-black"
     >
         <!-- Navbar -->
-        <header
-            class="border-b border-white/10"
-        >
+        <header class="border-b border-white/10">
             <nav
                 class="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-10"
             >
-                <Link
-                    href="/"
-                    class="flex items-center gap-3"
-                >
+                <Link href="/" class="flex items-center gap-3">
                     <div
                         class="flex h-10 w-10 items-center justify-center rounded-xl bg-lime-300 text-xl font-black text-black"
                     >
@@ -94,16 +89,14 @@ const features = [
                 class="relative mx-auto grid max-w-7xl items-center gap-14 px-6 py-20 lg:grid-cols-2 lg:px-10 lg:py-28"
             >
                 <div
-                    class="pointer-events-none absolute -left-40 top-10 h-96 w-96 rounded-full bg-lime-300/5 blur-3xl"
+                    class="pointer-events-none absolute top-10 -left-40 h-96 w-96 rounded-full bg-lime-300/5 blur-3xl"
                 ></div>
 
                 <div class="relative z-10">
                     <div
                         class="mb-7 inline-flex items-center gap-2 rounded-full border border-lime-300/20 bg-lime-300/5 px-4 py-2 text-xs font-semibold tracking-wide text-lime-300"
                     >
-                        <span
-                            class="h-2 w-2 rounded-full bg-lime-300"
-                        ></span>
+                        <span class="h-2 w-2 rounded-full bg-lime-300"></span>
                         YOUR PERSONAL TRAINING ANALYZER
                     </div>
 
@@ -120,9 +113,9 @@ const features = [
                     <p
                         class="mt-7 max-w-xl text-base leading-8 text-gray-400 sm:text-lg"
                     >
-                        Analisis program gym, evaluasi distribusi latihan
-                        otot, dan pelajari teknik gerakan dengan bantuan AI.
-                        Jadikan setiap sesi latihan lebih terarah.
+                        Analisis program gym, evaluasi distribusi latihan otot,
+                        dan pelajari teknik gerakan dengan bantuan AI. Jadikan
+                        setiap sesi latihan lebih terarah.
                     </p>
 
                     <div class="mt-9 flex flex-wrap gap-4">
@@ -219,9 +212,7 @@ const features = [
                                 <p class="text-sm text-gray-500">
                                     Training Volume
                                 </p>
-                                <p
-                                    class="mt-3 text-3xl font-black text-white"
-                                >
+                                <p class="mt-3 text-3xl font-black text-white">
                                     18
                                     <span
                                         class="text-sm font-medium text-gray-500"
@@ -254,9 +245,7 @@ const features = [
                         <div
                             class="mt-5 rounded-2xl border border-white/5 bg-white/[0.03] p-5"
                         >
-                            <div
-                                class="mb-5 flex items-center justify-between"
-                            >
+                            <div class="mb-5 flex items-center justify-between">
                                 <p class="text-sm font-semibold">
                                     Muscle Distribution
                                 </p>
@@ -376,12 +365,10 @@ const features = [
                             </h2>
                         </div>
 
-                        <p
-                            class="max-w-md text-sm leading-7 text-gray-400"
-                        >
+                        <p class="max-w-md text-sm leading-7 text-gray-400">
                             Bukan sekadar mencatat latihan. Pahami bagaimana
-                            programmu disusun dan evaluasi distribusi
-                            latihan secara lebih terstruktur.
+                            programmu disusun dan evaluasi distribusi latihan
+                            secara lebih terstruktur.
                         </p>
                     </div>
 
@@ -391,18 +378,14 @@ const features = [
                             :key="feature.number"
                             class="group rounded-3xl border border-white/10 bg-[#151915] p-7 transition duration-300 hover:-translate-y-1 hover:border-lime-300/30"
                         >
-                            <div
-                                class="flex items-center justify-between"
-                            >
+                            <div class="flex items-center justify-between">
                                 <span
                                     class="flex h-12 w-12 items-center justify-center rounded-2xl bg-lime-300/10 text-2xl text-lime-300"
                                 >
                                     {{ feature.icon }}
                                 </span>
 
-                                <span
-                                    class="text-sm font-bold text-gray-600"
-                                >
+                                <span class="text-sm font-bold text-gray-600">
                                     {{ feature.number }}
                                 </span>
                             </div>
@@ -411,9 +394,7 @@ const features = [
                                 {{ feature.title }}
                             </h3>
 
-                            <p
-                                class="mt-3 text-sm leading-7 text-gray-400"
-                            >
+                            <p class="mt-3 text-sm leading-7 text-gray-400">
                                 {{ feature.description }}
                             </p>
 
@@ -432,10 +413,7 @@ const features = [
             </section>
 
             <!-- Premium -->
-            <section
-                id="premium"
-                class="px-6 py-20 lg:px-10 lg:py-24"
-            >
+            <section id="premium" class="px-6 py-20 lg:px-10 lg:py-24">
                 <div
                     class="mx-auto grid max-w-7xl gap-10 rounded-[2rem] border border-lime-300/20 bg-gradient-to-br from-[#192019] to-[#101210] p-8 sm:p-12 lg:grid-cols-2 lg:items-center lg:p-16"
                 >
@@ -458,9 +436,9 @@ const features = [
                         <p
                             class="mt-5 max-w-lg text-sm leading-7 text-gray-400"
                         >
-                            Mulai dengan fitur dasar secara gratis. Upgrade
-                            ke Premium untuk mendapatkan akses ke fitur
-                            tambahan sesuai paket yang tersedia.
+                            Mulai dengan fitur dasar secara gratis. Upgrade ke
+                            Premium untuk mendapatkan akses ke fitur tambahan
+                            sesuai paket yang tersedia.
                         </p>
                     </div>
 
@@ -522,17 +500,15 @@ const features = [
                         <p
                             class="mt-4 text-center text-xs leading-5 text-gray-500"
                         >
-                            Harga dan mekanisme pembayaran akan ditambahkan
-                            pada tahap implementasi Premium.
+                            Harga dan mekanisme pembayaran akan ditambahkan pada
+                            tahap implementasi Premium.
                         </p>
                     </div>
                 </div>
             </section>
 
             <!-- CTA -->
-            <section
-                class="px-6 pb-24 text-center lg:px-10"
-            >
+            <section class="px-6 pb-24 text-center lg:px-10">
                 <div class="mx-auto max-w-3xl">
                     <p
                         class="text-xs font-bold tracking-[0.25em] text-lime-300 uppercase"
@@ -549,8 +525,8 @@ const features = [
                     <p
                         class="mx-auto mt-5 max-w-xl text-sm leading-7 text-gray-400"
                     >
-                        Bangun program latihan yang lebih terstruktur dan
-                        pahami distribusi latihanmu.
+                        Bangun program latihan yang lebih terstruktur dan pahami
+                        distribusi latihanmu.
                     </p>
 
                     <Link
@@ -577,13 +553,9 @@ const features = [
             <div
                 class="mx-auto flex max-w-7xl flex-col justify-between gap-4 text-xs text-gray-500 sm:flex-row sm:items-center"
             >
-                <p>
-                    © 2026 Gym Program Analyzer. All rights reserved.
-                </p>
+                <p>© 2026 Gym Program Analyzer. All rights reserved.</p>
 
-                <p>
-                    Train smarter. Track your progress.
-                </p>
+                <p>Train smarter. Track your progress.</p>
             </div>
         </footer>
     </div>

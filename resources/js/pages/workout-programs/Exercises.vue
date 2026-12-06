@@ -39,7 +39,8 @@ const groupedExercises = computed(() => {
 
     props.program.exercises.forEach((exercise) => {
         const day = exercise.workout_day?.trim() || 'Hari Belum Ditentukan';
-        const session = exercise.session_name?.trim() || 'Sesi Belum Ditentukan';
+        const session =
+            exercise.session_name?.trim() || 'Sesi Belum Ditentukan';
 
         if (!dayGroups[day]) {
             dayGroups[day] = {};
@@ -109,9 +110,7 @@ function deleteExercise(programId: number, exerciseId: number) {
         return;
     }
 
-    router.delete(
-        `/workout-programs/${programId}/exercises/${exerciseId}`,
-    );
+    router.delete(`/workout-programs/${programId}/exercises/${exerciseId}`);
 }
 </script>
 
@@ -130,7 +129,9 @@ function deleteExercise(programId: number, exerciseId: number) {
                     ← Kembali ke My Programs
                 </Link>
 
-                <p class="mt-5 text-xs font-bold tracking-[0.2em] text-lime-400 uppercase">
+                <p
+                    class="mt-5 text-xs font-bold tracking-[0.2em] text-lime-400 uppercase"
+                >
                     Training Workspace
                 </p>
 
@@ -192,7 +193,9 @@ function deleteExercise(programId: number, exerciseId: number) {
                     class="flex flex-col justify-between gap-3 rounded-xl border border-lime-300/20 bg-lime-300/5 p-4 sm:flex-row sm:items-center"
                 >
                     <div>
-                        <p class="text-xs font-bold tracking-wider text-lime-400 uppercase">
+                        <p
+                            class="text-xs font-bold tracking-wider text-lime-400 uppercase"
+                        >
                             Workout Day
                         </p>
 
@@ -227,7 +230,9 @@ function deleteExercise(programId: number, exerciseId: number) {
                         class="flex flex-col justify-between gap-2 sm:flex-row sm:items-center"
                     >
                         <div>
-                            <p class="text-xs font-semibold tracking-wider text-gray-500 uppercase">
+                            <p
+                                class="text-xs font-semibold tracking-wider text-gray-500 uppercase"
+                            >
                                 Training Session
                             </p>
 
@@ -267,22 +272,32 @@ function deleteExercise(programId: number, exerciseId: number) {
                                 </span>
                             </div>
 
-                            <div class="grid grid-cols-3 gap-3 lg:min-w-[360px]">
-                                <div class="rounded-xl bg-[#0b0d0c] p-3 text-center">
+                            <div
+                                class="grid grid-cols-3 gap-3 lg:min-w-[360px]"
+                            >
+                                <div
+                                    class="rounded-xl bg-[#0b0d0c] p-3 text-center"
+                                >
                                     <p class="text-xs text-gray-500">Set</p>
                                     <p class="mt-1 font-bold text-white">
                                         {{ exercise.sets }}
                                     </p>
                                 </div>
 
-                                <div class="rounded-xl bg-[#0b0d0c] p-3 text-center">
-                                    <p class="text-xs text-gray-500">Repetisi</p>
+                                <div
+                                    class="rounded-xl bg-[#0b0d0c] p-3 text-center"
+                                >
+                                    <p class="text-xs text-gray-500">
+                                        Repetisi
+                                    </p>
                                     <p class="mt-1 font-bold text-white">
                                         {{ exercise.reps }}
                                     </p>
                                 </div>
 
-                                <div class="rounded-xl bg-[#0b0d0c] p-3 text-center">
+                                <div
+                                    class="rounded-xl bg-[#0b0d0c] p-3 text-center"
+                                >
                                     <p class="text-xs text-gray-500">Beban</p>
                                     <p class="mt-1 font-bold text-white">
                                         {{ exercise.weight }} kg
@@ -299,7 +314,9 @@ function deleteExercise(programId: number, exerciseId: number) {
                                 </Link>
 
                                 <button
-                                    @click="deleteExercise(program.id, exercise.id)"
+                                    @click="
+                                        deleteExercise(program.id, exercise.id)
+                                    "
                                     class="rounded-full bg-red-500 px-4 py-2 text-sm font-bold text-white transition hover:bg-red-400"
                                 >
                                     Hapus
@@ -322,9 +339,7 @@ function deleteExercise(programId: number, exerciseId: number) {
                 +
             </div>
 
-            <h2 class="mt-5 text-lg font-bold text-white">
-                Belum Ada Latihan
-            </h2>
+            <h2 class="mt-5 text-lg font-bold text-white">Belum Ada Latihan</h2>
 
             <p class="mx-auto mt-2 max-w-md text-sm leading-6 text-gray-400">
                 Tambahkan latihan seperti Bench Press, Squat, atau Lat Pulldown
